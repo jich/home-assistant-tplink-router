@@ -1,0 +1,33 @@
+--- a/tplinkrouterc6u/client/r.py
++++ b/tplinkrouterc6u/client/r.py
+@@ -87,6 +87,30 @@
+         status.clients_total += len(data['host_management']['host_info'])
+         for item_map in data['host_management']['host_info']:
+             item = item_map[next(iter(item_map))]
++
++            # TL-R470GP-AC rf_entry compatibility
++            if item.get('type') == 'wireless':
++                item = dict(item)
++                rf_entries = item.get('rf_entry') or []
++
++                if isinstance(rf_entries, list):
++                    radio = next(
++                        (r for r in rf_entries if isinstance(r, dict)),
++                        {}
++                    )
++
++                    if not item.get('freq_name'):
++                        if radio.get('freq_name'):
++                            item['freq_name'] = radio['freq_name']
++
++                    if 'rssi' not in item and 'signal' not in item:
++                        try:
++                            rssi = int(radio.get('rssi'))
++                            if -127 <= rssi < 0:
++                                item['rssi'] = rssi
++                        except (ValueError, TypeError):
++                            pass
++
+             conn_type = Connection.UNKNOWN
+             if item['type'] == 'wired':
+                 conn_type = Connection.WIRED

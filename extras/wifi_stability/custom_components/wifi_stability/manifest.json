@@ -1,0 +1,8 @@
+{
+  "domain": "wifi_stability",
+  "name": "Wi-Fi Stability Monitor",
+  "documentation": "https://github.com/jich/home-assistant-tplink-router/tree/main/extras/wifi_stability",
+  "codeowners": [],
+  "iot_class": "local_push",
+  "version": "1.0.0"
+}

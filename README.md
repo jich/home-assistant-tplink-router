@@ -96,6 +96,8 @@ For devices with `get_port_status` (e.g. TL-SG108E, Archer C5400X):
 For devices with `get_port_status` (e.g. TL-SG108E, Archer C5400X):
  - Per-port negotiated link speed (Mbps). Switch ports (`PortStatus`, e.g. TL-SG108E) keep attributes for duplex, enabled, auto-negotiation, configured speed/duplex, flow control, LAG and TX/RX packet counters; router ports (`RouterPortStatus`, e.g. Archer C5400X) expose `negotiated_duplex` only
 
+For historical per-client RSSI graphs, AP client counts, and roaming statistics, see the optional [Wi-Fi Stability Monitor](extras/wifi_stability/).
+
 ### Device Tracker
  - Track connected to router devices by MAC address with connection information
  - On EasyMesh networks, one tracker per mesh node (the main router included), carrying the node's model, role, uplink type, client count and the MAC of the node it uplinks through
